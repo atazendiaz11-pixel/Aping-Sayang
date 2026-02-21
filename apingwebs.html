@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buat Kamu, Aping</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- CSS VARIABLES --- */
+        :root {
+            --primary-color: #d48c98;
+            --bg-color: #fff9f9;
+            --text-color: #5a4a4f;
+            --card-bg: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Dancing Script', cursive;
+            color: var(--primary-color);
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* --- HEADER --- */
+        header {
+            text-align: center;
+            padding: 80px 20px;
+            background: linear-gradient(rgba(255,255,255,0.8), rgba(255,255,255,0.8)), url('https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            border-radius: 0 0 50px 50px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-bottom: 40px;
+        }
+
+        header h1 { font-size: 3.5rem; margin-bottom: 10px; }
+        header p { font-size: 1.2rem; color: #777; }
+
+        /* --- LETTER SECTION --- */
+        .letter-section {
+            background-color: var(--card-bg);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(212, 140, 152, 0.15);
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .letter-section::before {
+            content: '❤';
+            position: absolute;
+            top: -20px;
+            right: 20px;
+            font-size: 3rem;
+            color: var(--primary-color);
+        }
+
+        .letter-content p {
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+            text-align: justify;
+        }
+
+        /* --- GALLERY --- */
+        .gallery-title {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 50px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            height: 250px;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .gallery-item:hover img { transform: scale(1.1); }
+
+        /* --- THANK YOU --- */
+        .thank-you-section {
+            text-align: center;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 50px 20px;
+            border-radius: 20px;
+            margin-bottom: 50px;
+        }
+
+        .thank-you-section h2 {
+            color: white;
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .thank-you-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            font-size: 1.1rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9rem;
+            color: #888;
+            margin-bottom: 20px;
+        }
+
+        /* --- MUSIC BUTTON --- */
+        .music-control {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transition: transform 0.3s ease;
+            border: 2px solid white;
+        }
+
+        .music-control:hover { transform: scale(1.1); }
+        .music-icon { font-size: 24px; color: white; }
+        .spinning { animation: spin 3s linear infinite; }
+
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 2.5rem; }
+            .letter-section { padding: 25px; }
+            .gallery-grid { grid-template-columns: 1fr; }
+            .music-control {
+                bottom: 20px;
+                right: 20px;
+                width: 50px;
+                height: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 🔊 AUDIO PLAYER - GOOGLE DRIVE DIRECT LINK -->
+<audio id="bgMusic" loop preload="auto" crossorigin="anonymous">
+    <source src="https://res.cloudinary.com/dqginbpbt/video/upload/v1771676994/Mosawo_v1ipqx.mp4" type="audio/mpeg">
+</audio>
+
+    <!-- 🎵 TOMBOL MUSIK -->
+    <div class="music-control" onclick="toggleMusic()" title="Play/Pause Music">
+        <div class="music-icon" id="musicIcon">▶</div>
+    </div>
+
+    <header>
+        <div class="container">
+            <h1>Halo, Sayangnya Aku ❤️</h1>
+            <p>Ucapan makasih dari aku yang gapernah ngomong jujur sama perasaan aku.</p>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <section class="letter-section">
+            <div class="letter-content">
+                <h2>Buat Ayank, Pacar Aku Aping</h2>
+                <p>
+                    Halo Sayang. Aku gak bisa jujur sama perasaanku sendiri kalau lewat chat, jadi aku sengaja bikin website buat mengungkapkan isi perasaanku.
+                </p>
+                <p>
+                    Makasih ya sayang karena kamu selalu dukung aku, selalu jujur sama perasaan kamu aku seneng bisa bareng kamu terus dan jujur kadang aku nyebelin hehehe, gak kadang sih sering yah.
+                </p>
+                <p>
+                    Aku selalu nyusahin kamu, kamu selalu ngingetin aku dan selalu ngasi sesuatu yang luar biasa bahkan aku gapernah sangka, dengan kehadiran kamu disini aku ngerasa bener bener seneng dan ngerasa didukung.
+                </p>
+                <p>
+                    Aku suka cara kamu berproses, selalu sabar ngingetin dan nemenin aku, kadang emang aku gak peka sama kamu dan aku juga susah buat ngomong kalo aku sayang banget sama ayank, tapi jangan lupa yah kalo aku disini ada terus dan bareng kamu terus.
+                </p>
+                <p>
+                    Selalu bareng aku yah, temenin aku berproses, aku gak bisa ngoding sebenernya tapi aku maksain bikin ginian udah 3 harian ehehehe, aku pengen buat kamu bangga kalo diem diem aja aku juga berposes kok. ayank temenin aku terus, aku yakin kok kedepannya aku bisa makin nyenengin ayank.
+                </p>
+                <p>
+                    Kamu juga berposes jadi lebih baik dan selalu bisa jadi orang yang tegar apapun yang terjadi sama kamu, kamu juga hebat, kuat, penyabar dan yang pasti kamu adalah orang yang paling aku sayang aku sayang kamu dan aku mau sama kamu terus.
+                </p>
+                <p>
+                    Buat ayank yang selalu ngehibur aku dan selalu bisa jadi rumah buat aku. Saat ini aku cuma bisa berterimakasih sama ayank, aku seneng setiap proses yang kita jalanin bisa sampai disini. Love u ayang 
+                </p>
+                <p style="text-align: right; font-family: 'Dancing Script', cursive; font-size: 1.5rem;">
+                    - Bareng aku terus sayang :>
+                </p>
+            </div>
+        </section>
+
+        <h2 class="gallery-title">Kenangan Kita</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="https://res.cloudinary.com/dqginbpbt/image/upload/v1771678507/Screenshot_20260221-194928_er9eg7.jpg" alt="Foto Kita 1">
+            </div>
+            <div class="gallery-item">
+                <img src="https://res.cloudinary.com/dqginbpbt/image/upload/v1771678507/Screenshot_20260221-194855_eibxy5.jpg" alt="Foto Kita 2">
+            </div>
+            <div class="gallery-item">
+                <img src="https://res.cloudinary.com/dqginbpbt/image/upload/v1771678507/Screenshot_20260221-194844_mzftzp.jpg" alt="Foto Kita 3">
+            </div>
+        </div>
+
+        <section class="thank-you-section">
+            <h2>Makasih ayank karena</h2>
+            <ul class="thank-you-list">
+                <li>✨ Sabar ayank yang gak marah kalo aku isengin.</li>
+                <li>✨ Senyuman ayank bikin aku semangat terus.</li>
+                <li>✨ Karena ayank mau berkembang bareng aku.</li>
+                <li>✨ Udah mau jadi rumah dan tempat aku pulang.</li>
+            </ul>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>Buat aping aja, sama aping aja</p>
+        <p>&copy; Love u sayang.</p>
+    </footer>
+
+    <!-- 🎧 JAVASCRIPT UNTUK MUSIK -->
+    <script>
+        var music = document.getElementById("bgMusic");
+        var icon = document.getElementById("musicIcon");
+        var isPlaying = false;
+
+        function toggleMusic() {
+            if (isPlaying) {
+                music.pause();
+                icon.innerHTML = "▶"; 
+                document.querySelector('.music-control').classList.remove('spinning');
+            } else {
+                // Coba play, tangani error jika URL gagal
+                music.play().catch(function(error) {
+                    console.log("Error memutar lagu:", error);
+                    alert("⚠️ Lagu tidak dapat diputar. Periksa koneksi internet atau ganti URL lagu.");
+                });
+                icon.innerHTML = "❚❚"; 
+                document.querySelector('.music-control').classList.add('spinning');
+            }
+            isPlaying = !isPlaying;
+        }
+
+        // Optional: Handle error loading lagu
+        music.addEventListener('error', function(e) {
+            console.log("Gagal memuat lagu dari URL eksternal");
+            icon.innerHTML = "⚠️";
+            icon.title = "Gagal memuat lagu";
+        });
+    </script>
+
+</body>
+</html>
